@@ -363,7 +363,7 @@ BL_API_IMPL bool bl_font_manager_has_face(const BLFontManagerCore* self, const B
   BL_USING_DETAIL(bl::FontManagerDetail);
 
   BL_ASSERT(ObjectLayer::is_object_valid(self));
-  BL_ASSERT(self->_d.is_font_face());
+  BL_ASSERT(face->_d.is_font_face());
 
   FontManagerPrivateImpl* self_impl = ObjectLayer::get_impl(self);
   FontFacePrivateImpl* face_impl = ObjectLayer::get_impl(face);
@@ -385,7 +385,7 @@ BL_API_IMPL BLResult bl_font_manager_add_face(BLFontManagerCore* self, const BLF
   BL_USING_DETAIL(bl::FontManagerDetail);
 
   BL_ASSERT(ObjectLayer::is_object_valid(self));
-  BL_ASSERT(self->_d.is_font_face());
+  BL_ASSERT(face->_d.is_font_face());
 
   if (!face->dcast().is_valid())
     return bl_make_error(BL_ERROR_FONT_NOT_INITIALIZED);

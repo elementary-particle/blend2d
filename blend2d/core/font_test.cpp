@@ -10,6 +10,7 @@
 #include <blend2d/core/font.h>
 #include <blend2d/core/font_data.h>
 #include <blend2d/core/font_face.h>
+#include <blend2d/core/font_manager.h>
 #include <blend2d/core/matrix.h>
 #include <blend2d/core/path.h>
 
@@ -26,6 +27,20 @@ TEST_CASE(core_font_from_data) {
 
   EXPECT_OK(font_data.create_from_data(resource_abeezee_regular_ttf, sizeof(resource_abeezee_regular_ttf)));
   EXPECT_OK(font_face.create_from_data(font_data, 0));
+}
+
+TEST_CASE(core_font_manager_add_face) {
+  BLFontData font_data;
+  BLFontFace font_face;
+  BLFontManager manager;
+
+  EXPECT_OK(font_data.create_from_data(resource_abeezee_regular_ttf, sizeof(resource_abeezee_regular_ttf)));
+  EXPECT_OK(font_face.create_from_data(font_data, 0));
+  EXPECT_OK(manager.create());
+  EXPECT_FALSE(manager.has_face(font_face));
+  EXPECT_OK(manager.add_face(font_face));
+  EXPECT_TRUE(manager.has_face(font_face));
+  EXPECT_EQ(manager.face_count(), 1u);
 }
 
 TEST_CASE(core_font_cmap_coverage) {
